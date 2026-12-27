@@ -1,0 +1,46 @@
+name: Generar instalador Windows (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Descargar código fuente
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias del proyecto
+        run: npm install
+
+      - name: Asegurar campo main y Electron Builder
+        shell: pwsh
+        run: |
+          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); p.name='reloj-biometrico'; if(p.version==='0.0.0') p.version='1.0.0'; p.main='electron/main.cjs'; fs.writeFileSync('package.json', JSON.stringify(p, null, 2));"
+          npm install --save-dev electron@35.0.0 electron-builder@26.0.0
+
+      - name: Compilar aplicación React y modelos faciales
+        run: npm run build
+
+      - name: Empaquetar instalador Reloj-Biometrico-Setup.exe
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis --x64 --config electron-builder.yml
+
+      - name: Publicar instalador descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloj-Biometrico-Windows-Setup
+          path: release/*.exe
+          if-no-files-found: error

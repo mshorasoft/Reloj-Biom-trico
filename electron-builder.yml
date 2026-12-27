@@ -1,0 +1,25 @@
+appId: com.relojbiometrico.app
+productName: Reloj Biometrico
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - '!node_modules/**/*'
+extraMetadata:
+  main: electron/main.cjs
+win:
+  icon: electron/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Reloj Biometrico
+  artifactName: Reloj-Biometrico-Setup-${version}.exe
+  language: '3082'

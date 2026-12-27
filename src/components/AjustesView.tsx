@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Trash2, Upload, Volume2 } from 'lucide-react';
+import { Download, FolderArchive, Trash2, Upload, Volume2 } from 'lucide-react';
 import type { AppSettings, AttendanceRecord, Employee } from '../types';
 import { getSpanishVoices, playPunchChime, speakPunchAnnouncement, unlockAudio } from '../lib/audio';
 import { exportBackupJson, parseBackupJsonFile } from '../lib/storage';
@@ -444,6 +444,23 @@ export function AjustesView({
               <Trash2 className="h-4 w-4" />
               Vaciar registros ({records.length})
             </button>
+          </div>
+
+          <div className="mt-5 flex flex-col justify-between gap-3 border-t border-[#F1F5F9] pt-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-medium text-[#0F172A]">Código fuente + paquete instalador Windows (.zip)</p>
+              <p className="mt-0.5 text-xs text-[#64748B]">
+                Estructura completa en raíz (54 archivos, 8,6 MB): código en <code className="font-mono text-[#334155]">src/</code>, modelos faciales, proyecto Electron, ícono <code className="font-mono text-[#334155]">.ico</code> y <code className="font-mono text-[#334155]">generar-setup-exe.bat</code> para compilar tu <code className="font-mono text-[#334155]">Setup.exe</code>.
+              </p>
+            </div>
+            <a
+              href="/reloj-biometrico-codigo.zip"
+              download="reloj-biometrico-codigo.zip"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] px-4 py-2 text-sm font-medium text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE]"
+            >
+              <FolderArchive className="h-4 w-4" />
+              Descargar .zip
+            </a>
           </div>
         </section>
 
