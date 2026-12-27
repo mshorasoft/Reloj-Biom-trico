@@ -1,0 +1,6 @@
+{
+  "name": "Reloj Biométrico",
+  "description": "Sistema de control horario con reconocimiento facial en PC mediante webcam, confirmación sonora y por voz de ingreso/salida, y exportación automática a planilla Excel.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
